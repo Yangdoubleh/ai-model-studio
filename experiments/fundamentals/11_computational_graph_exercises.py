@@ -109,13 +109,11 @@ def ex2():
 
     dl_dx = dl_dc * dc_dx
 
-    print(dl_dx)
     return dl_dx
 
 
 def main():
     ex1()
-    ex2()
 
 if __name__ == "__main__":
     main()
