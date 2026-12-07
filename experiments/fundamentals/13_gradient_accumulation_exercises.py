@@ -70,7 +70,8 @@ def ex1(reset_gradient: bool = True):
         print(f"dw2 : {w2.grad}")
         print(f"db2 : {b2.grad}")
 
-    h, z, loss = forward(x, target, w1, b1, w2, b2)
+    with torch.no_grad():
+        h, z, loss = forward(x, target, w1, b1, w2, b2)
 
     print(f"===Final Execute===")
     print(f"\nHidden     : {h}")
