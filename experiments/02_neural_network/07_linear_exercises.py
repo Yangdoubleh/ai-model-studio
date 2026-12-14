@@ -63,7 +63,7 @@ def ex1():
     w.retain_grad()
     b.retain_grad()
     z2 = F.linear(x, w, b)
-    z3 = linear.forward(x)
+    z3 = linear(x)
 
     print(f"Opeartion     : {z1}")
     print(f"Function      : {z2}")
@@ -80,8 +80,8 @@ def ex1():
     print(f"Opeartion bias Gradient : {db}")
 
     loss = torch.mean((z2 - target) ** 2)
+    loss.backward()
     with torch.no_grad():
-        loss.backward()
         print(f"Function x Gradient : {x.grad}")
         print(f"Function weight Gradient : {w.grad}")
         print(f"Function bias Gradient : {b.grad}")
@@ -117,23 +117,38 @@ def ex2():
         hidden_dim
     )
 
-    # TODO: Up Projection Linear 생성
+    up_projection = nn.Linear(hidden_dim, intermediate_dim)
 
-    # TODO: Up Projection 연산
+    h1 = up_projection(x)
 
-    # TODO: GELU 적용
+    gelu = F.gelu(h1)
 
-    # TODO: Down Projection Linear 생성
+    down_projection = nn.Linear(intermediate_dim, hidden_dim)
 
-    # TODO: Down Projection 연산
+    h2 = down_projection(gelu)
 
-    # TODO: 각 Tensor Shape 출력
+    print(f"Up Projection Shape   : {h1.shape}")
+    print(f"GELU Shape            : {gelu.shape}")
+    print(f"Down Projection Shape : {h2.shape}")
 
     # TODO: 전체 Parameter 개수 및 메모리
+    Params = 0
+    Memory = 0
+    for param in up_projection.parameters():
+        Params += param.numel()
+        Memory += param.numel() * param.element_size()
+
+    for param in down_projection.parameters():
+        Params += param.numel()
+        Memory += param.numel() * param.element_size()
+    
+    print(f"Total Parameter : {Params}")
+    print(f"Total Memory    : {Memory} bytes")
 
 
 def main():
     ex1()
+    ex2()
 
 
 if __name__ == "__main__":
